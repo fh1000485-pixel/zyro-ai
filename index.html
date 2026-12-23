@@ -523,7 +523,7 @@
           body: JSON.stringify({ model: "llama-3.3-70b-versatile", messages: memory })
         });
         const data = await res.json();
-        const reply = data.choices?.[0]?.message?.content || "API Key check karo, Boss.";
+        const reply = data.choices?.[0]?.message?.content || ("Error: " + (data.error?.message || "Key invalid"));
         memory.push({ role: "assistant", content: reply });
         replyAndSpeak(reply);
       } catch {
