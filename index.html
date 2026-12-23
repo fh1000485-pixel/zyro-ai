@@ -3,502 +3,552 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ᴢʏʀᴏ ᴀɪ</title>
+  <title>Zyro AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,600;0,800;1,800&family=Caveat:wght@700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body {
-      background: radial-gradient(circle at top, #0c1f3a 0%, #050b14 55%, #02040a 100%);
-      color: #e2e8f0;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 14px 18px;
-      overflow: hidden;
+    :root {
+      --cyan: #00e5ff;
+      --blue: #0077ff;
+      --deep: #020817;
+      --panel: rgba(5, 18, 40, 0.82);
+      --border: rgba(0, 229, 255, 0.55);
     }
 
-    /* Header */
-    header {
-      width: 100%;
-      max-width: 440px;
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: radial-gradient(circle at 50% 22%, #07214a 0%, #030b1c 48%, #01040c 100%);
+      color: #f0f9ff;
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100dvh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
     }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px 0;
+      position: relative;
+    }
+
+    /* Top HUD Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px 10px;
+      border-bottom: 1.5px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 4px 18px -6px rgba(0, 229, 255, 0.5);
+      position: relative;
+      z-index: 5;
+    }
+    .h-left, .h-right { display: flex; align-items: center; gap: 10px; }
+    .z-badge {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', sans-serif; font-weight: 800; font-style: italic;
+      font-size: 1.15rem; color: #fff;
+      text-shadow: 0 0 10px var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.65), inset 0 0 10px rgba(0, 119, 255, 0.6);
+      background: radial-gradient(circle, #06285a, #020b1c);
+    }
+    .icon-btn {
+      background: none; border: none; color: #bae6fd; font-size: 1.3rem;
+      cursor: pointer; position: relative; padding: 2px;
+    }
+    .notif-dot {
+      position: absolute; top: 2px; right: 1px; width: 7px; height: 7px;
+      background: #ff2a5f; border-radius: 50%; box-shadow: 0 0 6px #ff2a5f;
+    }
+    .brand { text-align: center; line-height: 1; }
+    .crown { font-size: 0.9rem; color: var(--cyan); filter: drop-shadow(0 0 6px var(--cyan)); margin-bottom: -2px; }
     .brand h1 {
-      font-size: 1.35rem;
-      letter-spacing: 4px;
-      color: #38bdf8;
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+      font-family: 'Orbitron', sans-serif; font-style: italic; font-weight: 800;
+      font-size: 1.45rem; letter-spacing: 1px;
+      background: linear-gradient(180deg, #ffffff 10%, #38bdf8 90%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.7));
     }
     .brand span {
-      display: block;
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-      color: #64748b;
-      margin-top: 2px;
-    }
-    .key-btn {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #38bdf8;
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      display: block; font-size: 0.68rem; color: #bae6fd; letter-spacing: 1px; margin-top: 2px;
     }
 
-    /* Greeting */
-    .greeting {
-      width: 100%;
-      max-width: 440px;
-      text-align: left;
-      margin-top: 6px;
-    }
-    .greeting h2 {
-      font-size: 1.15rem;
-      color: #f8fafc;
-    }
-    .status-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      color: #94a3b8;
-      margin-top: 3px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    /* Avatar Stage */
-    .avatar-stage {
+    /* Hero Avatar Showcase */
+    .hero {
       position: relative;
+      height: 225px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      margin: 6px 0;
+      overflow: hidden;
+      margin: 2px -12px -8px;
     }
-    .holo-ring {
+    .hero-halo {
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      top: 16px;
+      border: 3px solid rgba(0, 229, 255, 0.65);
+      box-shadow: 0 0 40px rgba(0, 170, 255, 0.8), inset 0 0 30px rgba(0, 229, 255, 0.5);
+      animation: haloPulse 3.5s ease-in-out infinite;
+    }
+    .hero.speaking .hero-halo {
+      border-color: #38bdf8;
+      box-shadow: 0 0 60px #00e5ff, inset 0 0 40px #00e5ff;
+      animation: speakHalo 0.4s ease-in-out infinite;
+    }
+    .hero.listening .hero-halo {
+      border-color: #ff2a5f;
+      box-shadow: 0 0 55px #ff2a5f, inset 0 0 35px #ff2a5f;
+      animation: speakHalo 0.7s ease-in-out infinite;
+    }
+    .hero-avatar {
       position: relative;
-      width: 195px;
-      height: 195px;
-      border-radius: 50%;
-      padding: 5px;
-      background: conic-gradient(from 0deg, #38bdf8, #0ea5e9, #818cf8, #38bdf8);
-      box-shadow: 0 0 35px rgba(56, 189, 248, 0.45), inset 0 0 20px rgba(56, 189, 248, 0.3);
-      animation: idleBreath 3.5s ease-in-out infinite;
-      transition: all 0.3s ease;
-    }
-    .holo-ring.listening {
-      background: conic-gradient(from 0deg, #f43f5e, #fb7185, #be123c, #f43f5e);
-      box-shadow: 0 0 45px rgba(244, 63, 94, 0.7);
-      animation: speakPulse 0.9s ease-in-out infinite;
-    }
-    .holo-ring.speaking {
-      background: conic-gradient(from 0deg, #22d3ee, #38bdf8, #a855f7, #22d3ee);
-      box-shadow: 0 0 55px rgba(34, 211, 238, 0.85);
-      animation: speakPulse 0.45s ease-in-out infinite;
-    }
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
+      z-index: 2;
+      height: 220px;
+      width: auto;
+      max-width: 78%;
       object-fit: cover;
       object-position: top center;
-      background: #0f172a;
-      display: block;
+      border-radius: 14px;
+      -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+      transition: transform 0.25s ease;
+    }
+    .hero.speaking .hero-avatar { animation: avatarTalk 0.45s ease-in-out infinite; }
+
+    .hero-left {
+      position: absolute; left: 14px; top: 22px; z-index: 3; max-width: 42%;
+    }
+    .script-greet {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem; line-height: 1.05; color: #fff;
+      transform: rotate(-7deg);
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+    }
+    .sub-status {
+      font-size: 0.72rem; color: #e0f2fe; margin-top: 8px; font-weight: 600;
+      transform: rotate(-5deg); line-height: 1.2;
+      text-shadow: 0 1px 6px #000;
     }
 
-    @keyframes idleBreath {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+    .hero-right {
+      position: absolute; right: 10px; top: 38px; z-index: 3;
+      background: rgba(3, 18, 42, 0.78);
+      border: 1.5px solid var(--cyan);
+      padding: 8px 10px;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+      text-align: left;
+      transform: skewY(-4deg);
     }
-    @keyframes speakPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
+    .hero-right h3 {
+      font-family: 'Orbitron', sans-serif; font-size: 0.88rem; color: var(--cyan);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.4); padding-bottom: 3px; margin-bottom: 4px;
+    }
+    .hero-right p { font-size: 0.68rem; color: #e2e8f0; line-height: 1.2; }
+
+    @keyframes haloPulse { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.04); opacity: 1; } }
+    @keyframes speakHalo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes avatarTalk { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.025) translateY(-2px); } }
+
+    /* Chamfered HUD Box */
+    .hud-box {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 0 18px rgba(0, 170, 255, 0.28), inset 0 0 14px rgba(0, 229, 255, 0.12);
+      position: relative;
+      z-index: 4;
     }
 
-    /* Audio Waveform */
-    .waves {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      height: 22px;
-      margin-top: 12px;
+    /* AI Reply Banner (compact, shows when Zyro responds) */
+    .reply-bar {
+      background: rgba(2, 20, 46, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.6);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      color: #7dd3fc;
+      margin-bottom: 7px;
+      max-height: 52px;
+      overflow-y: auto;
+      display: none;
     }
-    .bar {
-      width: 4px;
-      height: 6px;
-      border-radius: 4px;
-      background: #38bdf8;
-      opacity: 0.5;
-      transition: height 0.15s ease;
-    }
-    .waves.active .bar {
-      opacity: 1;
-      animation: waveBounce 0.5s ease-in-out infinite alternate;
-    }
-    .waves.active .bar:nth-child(2) { animation-delay: 0.1s; }
-    .waves.active .bar:nth-child(3) { animation-delay: 0.2s; }
-    .waves.active .bar:nth-child(4) { animation-delay: 0.05s; }
-    .waves.active .bar:nth-child(5) { animation-delay: 0.25s; }
-    .waves.active .bar:nth-child(6) { animation-delay: 0.15s; }
-    .waves.active .bar:nth-child(7) { animation-delay: 0.3s; }
+    .reply-bar.show { display: block; }
 
-    @keyframes waveBounce {
-      0% { height: 5px; }
-      100% { height: 22px; }
+    /* Quick Access Panel */
+    .quick-panel { padding: 9px 10px 10px; margin-bottom: 8px; }
+    .qp-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
     }
-
-    /* Quick Actions */
-    .quick-panel {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      gap: 8px;
-      justify-content: space-between;
+    .qp-title { font-weight: 700; font-size: 0.92rem; color: #fff; display: flex; align-items: center; gap: 5px; }
+    .view-all {
+      font-size: 0.7rem; color: #bae6fd; border: 1px solid rgba(0, 229, 255, 0.5);
+      padding: 2px 9px; border-radius: 12px; background: rgba(0, 119, 255, 0.18); cursor: pointer;
     }
-    .chip {
-      flex: 1;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #cbd5e1;
-      padding: 8px 4px;
-      border-radius: 12px;
-      font-size: 0.75rem;
+    .qp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .qp-card {
+      background: linear-gradient(180deg, rgba(6, 30, 68, 0.9), rgba(3, 14, 34, 0.95));
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 10px;
+      padding: 8px 3px;
       text-align: center;
       cursor: pointer;
+      box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.15);
     }
-    .chip:active { background: rgba(56, 189, 248, 0.2); }
+    .qp-card:active { transform: scale(0.95); background: rgba(0, 229, 255, 0.2); }
+    .qp-icon { font-size: 1.25rem; display: block; margin-bottom: 2px; filter: drop-shadow(0 0 6px var(--cyan)); }
+    .qp-card span { font-size: 0.7rem; font-weight: 600; color: #e0f2fe; }
 
-    /* Chat Box */
-    .chat-box {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 16px;
-      padding: 12px 14px;
-      height: 115px;
-      overflow-y: auto;
-      font-size: 0.88rem;
-      line-height: 1.45;
+    /* Weather & System Status Row */
+    .dual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .stat-box { padding: 9px 10px; display: flex; align-items: center; gap: 8px; }
+    .moon-icon { font-size: 1.9rem; filter: drop-shadow(0 0 10px var(--cyan)); }
+    .stat-info small { display: block; font-size: 0.68rem; color: #94a3b8; }
+    .stat-info strong { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; color: #fff; }
+    .stat-info .sub { font-size: 0.68rem; color: #7dd3fc; display: block; }
+    .ecg { width: 48px; height: 32px; }
+    .ecg path {
+      fill: none; stroke: var(--cyan); stroke-width: 2.2;
+      filter: drop-shadow(0 0 5px var(--cyan));
+      stroke-dasharray: 120; stroke-dashoffset: 120;
+      animation: ecgMove 2.2s linear infinite;
     }
-    .user-msg { color: #94a3b8; margin-bottom: 6px; font-size: 0.82rem; }
-    .ai-msg { color: #38bdf8; }
+    @keyframes ecgMove { to { stroke-dashoffset: 0; } }
+    .green-txt { color: #4ade80 !important; font-weight: 700; }
 
-    /* Bottom Controls */
-    .controls {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    /* Talk to Zyro Bar */
+    .talk-bar {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(4, 16, 38, 0.9);
+      border: 1.5px solid var(--cyan);
+      border-radius: 28px;
+      padding: 4px 5px 4px 12px;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+      margin-bottom: 6px;
     }
-    .input-wrap {
-      flex: 1;
-      display: flex;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 25px;
-      padding: 4px 6px 4px 14px;
-      align-items: center;
+    .talk-bar input {
+      flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+      color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; font-weight: 600;
     }
-    .input-wrap input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #f8fafc;
-      font-size: 0.9rem;
+    .talk-bar input::placeholder { color: #94a3b8; }
+    .mini-waves { display: flex; align-items: center; gap: 2.5px; height: 22px; margin-right: 4px; }
+    .mini-waves i {
+      display: block; width: 2.5px; height: 6px; background: var(--cyan); border-radius: 3px;
+      box-shadow: 0 0 6px var(--cyan); transition: height 0.15s;
     }
-    .send-btn {
-      background: #0284c7;
-      border: none;
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 0.9rem;
-      cursor: pointer;
+    .mini-waves.active i { animation: waveB 0.45s ease-in-out infinite alternate; }
+    .mini-waves.active i:nth-child(2) { animation-delay: 0.1s; }
+    .mini-waves.active i:nth-child(3) { animation-delay: 0.2s; }
+    .mini-waves.active i:nth-child(4) { animation-delay: 0.05s; }
+    .mini-waves.active i:nth-child(5) { animation-delay: 0.25s; }
+    .mini-waves.active i:nth-child(6) { animation-delay: 0.15s; }
+    @keyframes waveB { 0% { height: 4px; } 100% { height: 20px; } }
+
+    .mic-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid var(--cyan);
+      background: radial-gradient(circle, #0077ff, #02122b);
+      color: #fff; font-size: 1rem; cursor: pointer;
+      box-shadow: 0 0 12px var(--cyan);
     }
-    .mic-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 2px solid #38bdf8;
-      background: radial-gradient(circle, #0284c7 0%, #0f172a 100%);
-      color: #fff;
-      font-size: 1.35rem;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    /* Bottom Z-Orb Tap to Speak */
+    .orb-section {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 4px 0 6px; cursor: pointer; position: relative;
     }
-    .mic-btn.listening {
-      border-color: #f43f5e;
-      background: radial-gradient(circle, #e11d48 0%, #4c0519 100%);
-      box-shadow: 0 0 22px rgba(244, 63, 94, 0.8);
+    .orb-rings {
+      position: relative; width: 140px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
     }
+    .orb-rings::before, .orb-rings::after {
+      content: ""; position: absolute; border-radius: 50%;
+      border: 1.5px solid rgba(0, 229, 255, 0.55);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+    }
+    .orb-rings::before { width: 136px; height: 34px; }
+    .orb-rings::after { width: 92px; height: 24px; border-color: var(--cyan); }
+    .z-orb {
+      width: 48px; height: 48px; border-radius: 50%; z-index: 2;
+      border: 2px solid var(--cyan);
+      background: radial-gradient(circle, #0099ff 0%, #021330 75%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', sans-serif; font-weight: 800; font-style: italic; font-size: 1.3rem;
+      color: #fff; text-shadow: 0 0 10px var(--cyan);
+      box-shadow: 0 0 22px var(--cyan);
+    }
+    .tap-label {
+      font-size: 0.72rem; letter-spacing: 2px; color: #e0f2fe; font-weight: 700; margin-top: 3px;
+      text-shadow: 0 0 8px var(--cyan);
+    }
+
+    /* Bottom Navigation Dock */
+    nav {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: rgba(3, 12, 28, 0.95);
+      border-top: 1.5px solid var(--cyan);
+      border-radius: 18px 18px 0 0;
+      padding: 8px 4px 10px;
+      margin: 0 -12px;
+      box-shadow: 0 -4px 20px rgba(0, 229, 255, 0.3);
+    }
+    .nav-item {
+      text-align: center; color: #94a3b8; font-size: 0.68rem; font-weight: 600; cursor: pointer;
+    }
+    .nav-item.active { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+    .nav-item span { display: block; font-size: 1.15rem; margin-bottom: 2px; }
   </style>
 </head>
 <body>
+  <div class="app">
 
-  <header>
-    <div class="brand">
-      <h1>ᴢ.ʏ.ʀ.ᴏ ᴀ.ɪ</h1>
-      <span>NEURAL INTELLIGENCE CORE</span>
+    <header>
+      <div class="h-left">
+        <div class="z-badge">Z</div>
+        <button class="icon-btn" onclick="openSetup()">☰</button>
+      </div>
+      <div class="brand">
+        <div class="crown">👑</div>
+        <h1>Zyro AI</h1>
+        <span>Neural Intelligence Core</span>
+      </div>
+      <div class="h-right">
+        <button class="icon-btn" onclick="alert('All systems online, Boss!')">🔔<span class="notif-dot"></span></button>
+        <button class="icon-btn" onclick="openSetup()">⚙️</button>
+      </div>
+    </header>
+
+    <section id="hero" class="hero">
+      <div class="hero-halo"></div>
+      <div class="hero-left">
+        <div id="greetText" class="script-greet">Good Evening,<br>Boss! ⚡</div>
+        <div id="statusText" class="sub-status">System Online &amp;<br>Ready to Assist</div>
+      </div>
+      <img id="avatarImg" class="hero-avatar" src="avatar.png" alt="Zyro AI" />
+      <div class="hero-right">
+        <h3>Zyro AI</h3>
+        <p>Dream Big...<br>Play More ♡</p>
+      </div>
+    </section>
+
+    <div id="replyBar" class="reply-bar"></div>
+
+    <section class="hud-box quick-panel">
+      <div class="qp-head">
+        <div class="qp-title">⚡ Quick Access Panel</div>
+        <button class="view-all" onclick="runCommand('YouTube kholo')">View All →</button>
+      </div>
+      <div class="qp-grid">
+        <div class="qp-card" onclick="runCommand('Play trending music on YouTube')">
+          <span class="qp-icon">🎮</span><span>Soundscape</span>
+        </div>
+        <div class="qp-card" onclick="runCommand('WhatsApp kholo')">
+          <span class="qp-icon">🧠</span><span>Memory</span>
+        </div>
+        <div class="qp-card" onclick="runCommand('YouTube kholo')">
+          <span class="qp-icon">💼</span><span>Workspace</span>
+        </div>
+        <div class="qp-card" onclick="openSetup()">
+          <span class="qp-icon">⚙️</span><span>System</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dual-row">
+      <div class="hud-box stat-box">
+        <div class="moon-icon">🌙</div>
+        <div class="stat-info">
+          <small>Weather</small>
+          <strong>24°C</strong>
+          <span class="sub">Clear Night</span>
+        </div>
+      </div>
+      <div class="hud-box stat-box">
+        <svg class="ecg" viewBox="0 0 60 32">
+          <path d="M0 16 L12 16 L17 6 L23 28 L29 4 L35 24 L40 16 L60 16" />
+        </svg>
+        <div class="stat-info">
+          <small>System Status</small>
+          <strong>98%</strong>
+          <span class="sub green-txt">CPU: Optimal</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="talk-bar">
+      <span>💬</span>
+      <input id="textInput" type="text" placeholder="Talk to Zyro..." onkeydown="if(event.key==='Enter') sendTyped()" />
+      <div id="miniWaves" class="mini-waves">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button class="mic-circle" onclick="startListening()">🎙️</button>
     </div>
-    <button class="key-btn" onclick="setApiKey()">API Key</button>
-  </header>
 
-  <div class="greeting">
-    <h2 id="greetText">Good evening, Boss! ⚡</h2>
-    <div class="status-line">
-      <div class="dot"></div>
-      <span id="statusText">System online • Ready to assist</span>
+    <div class="orb-section" onclick="startListening()">
+      <div class="orb-rings">
+        <div class="z-orb">Z</div>
+      </div>
+      <div class="tap-label">•|• TAP TO SPEAK •|•</div>
     </div>
-  </div>
 
-  <div class="avatar-stage">
-    <div id="holoRing" class="holo-ring" onclick="startListening()">
-      <img
-        id="avatarImg"
-        class="avatar-img"
-        src="https://files.catbox.moe/8sl219.png"
-        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='avatar.jpg';}"
-        alt="ZYRO AI"
-      />
-    </div>
-    <div id="waves" class="waves">
-      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-      <div class="bar"></div>
-    </div>
-  </div>
+    <nav>
+      <div class="nav-item active" onclick="location.reload()"><span>🏠</span>Home</div>
+      <div class="nav-item" onclick="startListening()"><span>🎙️</span>Voice</div>
+      <div class="nav-item" onclick="runCommand('Google search latest tech news')"><span>👁️</span>Vision</div>
+      <div class="nav-item" onclick="toggleReply()"><span>🧠</span>Memory</div>
+      <div class="nav-item" onclick="openSetup()"><span>⚙️</span>Settings</div>
+    </nav>
 
-  <div class="quick-panel">
-    <div class="chip" onclick="runCommand('YouTube kholo')">▶️ YouTube</div>
-    <div class="chip" onclick="runCommand('WhatsApp kholo')">💬 WhatsApp</div>
-    <div class="chip" onclick="runCommand('Time kya hua hai')">⏰ Time</div>
-    <div class="chip" onclick="runCommand('Play trending music on YouTube')">🎵 Music</div>
-  </div>
-
-  <div class="chat-box" id="chatBox">
-    <div id="userText" class="user-msg"></div>
-    <div id="aiText" class="ai-msg">ᴢʏʀᴏ ᴀɪ: System synchronized. Bolkar ya type karke command do, Boss.</div>
-  </div>
-
-  <div class="controls">
-    <div class="input-wrap">
-      <input id="textInput" type="text" placeholder="Talk to ᴢʏʀᴏ..." onkeydown="if(event.key==='Enter') sendTyped()" />
-      <button class="send-btn" onclick="sendTyped()">➤</button>
-    </div>
-    <button id="micBtn" class="mic-btn" onclick="startListening()">🎙️</button>
   </div>
 
   <script>
-    const holoRing = document.getElementById("holoRing");
-    const waves = document.getElementById("waves");
+    const hero = document.getElementById("hero");
     const statusText = document.getElementById("statusText");
-    const userTextEl = document.getElementById("userText");
-    const aiTextEl = document.getElementById("aiText");
+    const replyBar = document.getElementById("replyBar");
+    const miniWaves = document.getElementById("miniWaves");
     const textInput = document.getElementById("textInput");
-    const micBtn = document.getElementById("micBtn");
+    const avatarImg = document.getElementById("avatarImg");
 
     // Dynamic Greeting
     const hr = new Date().getHours();
-    const greet = hr < 12 ? "Good morning, Boss! ⚡" : hr < 17 ? "Good afternoon, Boss! ⚡" : "Good evening, Boss! ⚡";
-    document.getElementById("greetText").textContent = greet;
+    document.getElementById("greetText").innerHTML =
+      hr < 12 ? "Good Morning,<br>Boss! ⚡" : hr < 17 ? "Good Afternoon,<br>Boss! ⚡" : "Good Evening,<br>Boss! ⚡";
 
     let apiKey = localStorage.getItem("groq_api_key") || "";
-    let memory = [
-      {
-        role: "system",
-        content: "You are Zyro AI, a sharp, loyal, futuristic personal AI assistant like Jarvis. Address the user as Boss. Reply concisely in Hinglish (1-3 short sentences max) so it sounds smooth and human when spoken."
-      }
-    ];
+    let savedAvatar = localStorage.getItem("zyro_avatar_url") || "";
+    if (savedAvatar) avatarImg.src = savedAvatar;
 
-    function setApiKey() {
-      const key = prompt("Apni Groq API Key paste karo:", apiKey);
-      if (key !== null) {
-        apiKey = key.trim();
-        localStorage.setItem("groq_api_key", apiKey);
-        alert("Groq API Key save ho gayi!");
+    function openSetup() {
+      const choice = prompt("1 likho Groq API Key ke liye\n2 likho Avatar Catbox Link ke liye:");
+      if (choice === "1") {
+        const k = prompt("Apni Groq API Key paste karo:", apiKey);
+        if (k !== null) { apiKey = k.trim(); localStorage.setItem("groq_api_key", apiKey); alert("API Key Saved!"); }
+      } else if (choice === "2") {
+        const u = prompt("Apna Catbox Avatar Link paste karo:", savedAvatar);
+        if (u && u.trim()) { savedAvatar = u.trim(); localStorage.setItem("zyro_avatar_url", savedAvatar); avatarImg.src = savedAvatar; }
       }
     }
 
-    // Speech Recognition
+    function toggleReply() { replyBar.classList.toggle("show"); }
+
+    let memory = [
+      {
+        role: "system",
+        content: "You are Zyro AI, a sharp, loyal futuristic AI assistant like Jarvis. Address the user as Boss. Reply concisely in Hinglish (1-2 short sentences)."
+      }
+    ];
+
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const recognition = SpeechRecognition ? new SpeechRecognition() : null;
 
     if (recognition) {
       recognition.lang = "en-IN";
       recognition.interimResults = false;
-
       recognition.onstart = () => {
-        holoRing.className = "holo-ring listening";
-        micBtn.classList.add("listening");
-        waves.classList.add("active");
-        statusText.textContent = "Listening...";
+        hero.className = "hero listening";
+        miniWaves.classList.add("active");
+        statusText.innerHTML = "Listening...<br>Speak Now";
       };
-
-      recognition.onresult = (event) => {
-        const text = event.results[0][0].transcript;
-        stopListeningUI();
-        runCommand(text);
+      recognition.onresult = (e) => {
+        stopUI();
+        runCommand(e.results[0][0].transcript);
       };
-
-      recognition.onerror = (e) => {
-        stopListeningUI();
-        statusText.textContent = "Mic error (" + e.error + ") — type karke try karo";
-      };
-
-      recognition.onend = () => {
-        stopListeningUI();
-      };
+      recognition.onerror = () => { stopUI(); statusText.innerHTML = "Mic Error<br>Try Typing"; };
+      recognition.onend = () => stopUI();
     }
 
-    function stopListeningUI() {
-      holoRing.className = "holo-ring";
-      micBtn.classList.remove("listening");
-      waves.classList.remove("active");
+    function stopUI() {
+      hero.className = "hero";
+      miniWaves.classList.remove("active");
     }
 
     function startListening() {
-      if (!recognition) {
-        alert("Mic is browser mein supported nahi hai, neeche type karke baat karo.");
-        return;
-      }
+      if (!recognition) { alert("Mic supported nahi hai, neeche type karo."); return; }
       window.speechSynthesis.cancel();
       try { recognition.start(); } catch (e) {}
     }
 
     function sendTyped() {
-      const text = textInput.value.trim();
-      if (!text) return;
+      const t = textInput.value.trim();
+      if (!t) return;
       textInput.value = "";
-      runCommand(text);
+      runCommand(t);
     }
 
-    // Built-in Jarvis Actions + Groq Brain
     async function runCommand(text) {
-      userTextEl.textContent = "You: " + text;
+      replyBar.classList.add("show");
+      replyBar.textContent = "Boss: " + text;
       const lower = text.toLowerCase();
 
-      // 1. Time
       if (lower.includes("time") || lower.includes("kitne baje")) {
         const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        replyAndSpeak("Boss, abhi " + now + " baj rahe hain.");
-        return;
+        replyAndSpeak("Boss, abhi " + now + " baj rahe hain."); return;
       }
-
-      // 2. YouTube Play / Open
       if (lower.includes("youtube")) {
-        const query = lower.replace(/youtube|kholo|open|pe|par|play|chalao|on/g, "").trim();
-        if (query) {
-          replyAndSpeak("YouTube par " + query + " chala rahi hoon, Boss.");
-          window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(query), "_blank");
-        } else {
-          replyAndSpeak("YouTube open kar rahi hoon, Boss.");
-          window.open("https://www.youtube.com", "_blank");
-        }
+        const q = lower.replace(/youtube|kholo|open|pe|par|play|chalao|on/g, "").trim();
+        replyAndSpeak(q ? "YouTube par " + q + " chala rahi hoon, Boss." : "YouTube open kar rahi hoon, Boss.");
+        window.open(q ? "https://www.youtube.com/results?search_query=" + encodeURIComponent(q) : "https://www.youtube.com", "_blank");
         return;
       }
-
-      // 3. WhatsApp
       if (lower.includes("whatsapp")) {
         replyAndSpeak("WhatsApp open kar rahi hoon, Boss.");
-        window.open("https://wa.me/", "_blank");
-        return;
+        window.open("https://wa.me/", "_blank"); return;
       }
-
-      // 4. Instagram
-      if (lower.includes("instagram")) {
-        replyAndSpeak("Instagram open kar rahi hoon, Boss.");
-        window.open("https://www.instagram.com", "_blank");
-        return;
-      }
-
-      // 5. Google Search
       if (lower.startsWith("search ") || lower.includes("google ")) {
         const q = lower.replace(/search|google|karo|pe|par/g, "").trim();
         if (q) {
           replyAndSpeak("Google par " + q + " search kar rahi hoon, Boss.");
-          window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank");
-          return;
+          window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank"); return;
         }
       }
 
-      // Otherwise ask Groq AI
-      if (!apiKey) {
-        setApiKey();
-        return;
-      }
-      await askGroq(text);
-    }
-
-    async function askGroq(promptText) {
-      statusText.textContent = "Thinking...";
-      memory.push({ role: "user", content: promptText });
+      if (!apiKey) { openSetup(); return; }
+      statusText.innerHTML = "Thinking...<br>Processing";
+      memory.push({ role: "user", content: text });
       if (memory.length > 9) memory = [memory[0], ...memory.slice(-8)];
 
       try {
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + apiKey
-          },
-          body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
-            messages: memory
-          })
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+          body: JSON.stringify({ model: "llama-3.3-70b-versatile", messages: memory })
         });
-
         const data = await res.json();
-        const reply = data.choices?.[0]?.message?.content || "Connection weak hai, Boss. API key check karo.";
+        const reply = data.choices?.[0]?.message?.content || "API Key check karo, Boss.";
         memory.push({ role: "assistant", content: reply });
         replyAndSpeak(reply);
-      } catch (err) {
-        statusText.textContent = "Connection error";
-        aiTextEl.textContent = "ᴢʏʀᴏ ᴀɪ: Internet ya Groq API key check karo, Boss.";
+      } catch {
+        statusText.innerHTML = "Offline<br>Check Key";
+        replyBar.textContent = "Zyro AI: Internet ya Groq API key check karo, Boss.";
       }
     }
 
     function replyAndSpeak(text) {
-      aiTextEl.textContent = "ᴢʏʀᴏ ᴀɪ: " + text;
+      replyBar.classList.add("show");
+      replyBar.textContent = "Zyro AI: " + text;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-IN";
-      utter.rate = 1.04;
-      utter.pitch = 1.08;
-
-      utter.onstart = () => {
-        holoRing.className = "holo-ring speaking";
-        waves.classList.add("active");
-        statusText.textContent = "Speaking...";
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-IN"; u.rate = 1.04; u.pitch = 1.08;
+      u.onstart = () => {
+        hero.className = "hero speaking";
+        miniWaves.classList.add("active");
+        statusText.innerHTML = "Speaking...<br>Zyro Active";
       };
-      utter.onend = () => {
-        holoRing.className = "holo-ring";
-        waves.classList.remove("active");
-        statusText.textContent = "System online • Ready to assist";
+      u.onend = u.onerror = () => {
+        hero.className = "hero";
+        miniWaves.classList.remove("active");
+        statusText.innerHTML = "System Online &amp;<br>Ready to Assist";
       };
-      utter.onerror = () => {
-        holoRing.className = "holo-ring";
-        waves.classList.remove("active");
-        statusText.textContent = "System online • Ready to assist";
-      };
-      window.speechSynthesis.speak(utter);
+      window.speechSynthesis.speak(u);
     }
   </script>
 </body>
