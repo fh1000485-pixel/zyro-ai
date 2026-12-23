@@ -109,19 +109,19 @@
       box-shadow: 0 0 55px #ff2a5f, inset 0 0 35px #ff2a5f;
       animation: speakHalo 0.7s ease-in-out infinite;
     }
-    .hero-avatar {
+        .hero-avatar {
       position: relative;
       z-index: 2;
-      height: 220px;
-      width: auto;
-      max-width: 78%;
+      width: 192px;
+      height: 192px;
+      margin-bottom: 13px;
       object-fit: cover;
       object-position: top center;
-      border-radius: 14px;
-      -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
       transition: transform 0.25s ease;
     }
+
     .hero.speaking .hero-avatar { animation: avatarTalk 0.45s ease-in-out infinite; }
 
     .hero-left {
@@ -544,12 +544,28 @@
       }
     }
 
-    function replyAndSpeak(text) {
+        function replyAndSpeak(text) {
       replyBar.classList.add("show");
       replyBar.textContent = "Zyro AI: " + text;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-IN"; u.rate = 1.04; u.pitch = 1.08;
+
+      // Remove emojis so voice sounds clean
+      const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "");
+      const u = new SpeechSynthesisUtterance(cleanText);
+
+      // Pick best natural female voice
+      const voices = window.speechSynthesis.getVoices();
+      const bestVoice =
+        voices.find(v => /Google हिन्दी|Neerja|Swara|Lekha/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-IN" && /female|google/i.test(v.name)) ||
+        voices.find(v => /Google UK English Female|Samantha|Zira/i.test(v.name)) ||
+        voices.find(v => v.lang.startsWith("en-IN") || v.lang.startsWith("hi"));
+
+      if (bestVoice) u.voice = bestVoice;
+      u.lang = bestVoice ? bestVoice.lang : "en-IN";
+      u.rate = 1.02;
+      u.pitch = 1.12;
+
       u.onstart = () => {
         hero.className = "hero speaking";
         miniWaves.classList.add("active");
@@ -562,6 +578,7 @@
       };
       window.speechSynthesis.speak(u);
     }
+
   </script>
 </body>
 </html>
