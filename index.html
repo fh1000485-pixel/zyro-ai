@@ -516,12 +516,23 @@
       memory.push({ role: "user", content: text });
       if (memory.length > 9) memory = [memory[0], ...memory.slice(-8)];
 
-      try {
+            try {
+        // Auto-detect working model from your Groq account
+        if (!window.activeModel) {
+          const mRes = await fetch("https://api.groq.com/openai/v1/models", {
+            headers: { "Authorization": "Bearer " + apiKey }
+          });
+          const mData = await mRes.json();
+          const list = (mData.data || []).map(m => m.id).filter(id =>
+            !id.includes("whisper") && !id.includes("guard") && !id.includes("tts") && !id.includes("playai")
+          );
+          window.activeModel = list[0] || "llama-3.3-70b-versatile";
+        }
+
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
-          body: JSON.stringify({ model: "llama-3.1-8b-instant", messages: memory })
-          
+          body: JSON.stringify({ model: window.activeModel, messages: memory })
         });
         const data = await res.json();
         const reply = data.choices?.[0]?.message?.content || ("Error: " + (data.error?.message || "Key invalid"));
