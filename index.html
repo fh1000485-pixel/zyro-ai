@@ -18,7 +18,6 @@
       font-family: 'Rajdhani', sans-serif;
     }
 
-    /* 100% Exact Same Look from bg.png */
     .phone-ui {
       position: relative;
       width: 100vw;
@@ -28,7 +27,57 @@
       overflow: hidden;
     }
 
-    /* Invisible Interactive Hotspots aligned to the exact UI */
+    /* Video-Style Top Floating Jarvis Pill */
+    .jarvis-pill {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      background: rgba(8, 10, 16, 0.94);
+      border: 1.5px solid rgba(0, 229, 255, 0.7);
+      border-radius: 18px;
+      padding: 8px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 229, 255, 0.45);
+    }
+    .jarvis-pill.show { display: flex; }
+    .pill-left { display: flex; flex-direction: column; min-width: 0; }
+    .pill-title {
+      font-size: 0.72rem;
+      color: #00e5ff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.5px;
+    }
+    .pill-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #ff2a5f; box-shadow: 0 0 8px #ff2a5f;
+      animation: blink 0.8s infinite alternate;
+    }
+    @keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }
+    .pill-text {
+      font-size: 0.9rem;
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pill-stop {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: #ff2a5f; border: none; color: #fff; font-weight: 700;
+      font-size: 0.85rem; cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 42, 95, 0.8);
+    }
+
+    /* Invisible Interactive Hotspots */
     .hotspot {
       position: absolute;
       background: transparent;
@@ -41,19 +90,16 @@
       border-radius: 12px;
     }
 
-    /* Top Bar Buttons */
     .btn-menu     { top: 4.5%; left: 16%; width: 11%; height: 6%; }
     .btn-bell     { top: 4.5%; right: 15%; width: 11%; height: 6%; }
     .btn-settings { top: 4.5%; right: 4%; width: 11%; height: 6%; }
 
-    /* Quick Access Panel */
     .btn-viewall    { top: 46.5%; right: 6%; width: 20%; height: 3.5%; }
     .btn-soundscape { top: 51%; left: 6%;  width: 21%; height: 8.5%; }
     .btn-memory     { top: 51%; left: 29%; width: 20%; height: 8.5%; }
     .btn-workspace  { top: 51%; left: 51%; width: 20%; height: 8.5%; }
     .btn-system     { top: 51%; left: 73%; width: 21%; height: 8.5%; }
 
-    /* Talk to Zyro Live Input (Blends seamlessly over the bar) */
     .talk-input {
       position: absolute;
       top: 75.5%;
@@ -73,32 +119,15 @@
     }
     .talk-input::placeholder { color: #cbd5e1; }
 
-    /* Mic Button inside Talk bar */
-    .btn-mic {
-      top: 74.8%;
-      right: 4.5%;
-      width: 13.5%;
-      height: 6%;
-      border-radius: 50%;
-    }
+    .btn-mic { top: 74.8%; right: 4.5%; width: 13.5%; height: 6%; border-radius: 50%; }
+    .btn-orb { top: 81.5%; left: 25%; width: 50%; height: 9.5%; border-radius: 24px; }
 
-    /* Bottom Center Z-Orb (Tap to Speak) */
-    .btn-orb {
-      top: 81.5%;
-      left: 25%;
-      width: 50%;
-      height: 9.5%;
-      border-radius: 24px;
-    }
-
-    /* Bottom Navigation Dock */
     .nav-home     { bottom: 1%; left: 3%;  width: 18%; height: 7.5%; }
     .nav-voice    { bottom: 1%; left: 22%; width: 18%; height: 7.5%; }
     .nav-vision   { bottom: 1%; left: 41%; width: 18%; height: 7.5%; }
     .nav-memory   { bottom: 1%; left: 60%; width: 18%; height: 7.5%; }
     .nav-settings { bottom: 1%; left: 79%; width: 18%; height: 7.5%; }
 
-    /* Live Listening / Speaking Glow Ring over Z-Orb */
     .orb-glow {
       position: absolute;
       top: 82.2%;
@@ -124,13 +153,12 @@
     }
     @keyframes pulse { from { transform: translateX(-50%) scale(0.92); } to { transform: translateX(-50%) scale(1.15); } }
 
-    /* Live AI Reply Popup */
     .reply-box {
       position: absolute;
       top: 37%;
       left: 5%;
       width: 90%;
-      background: rgba(2, 14, 38, 0.92);
+      background: rgba(2, 14, 38, 0.93);
       border: 1.5px solid #00e5ff;
       border-radius: 14px;
       padding: 10px 14px;
@@ -138,35 +166,26 @@
       font-size: 0.92rem;
       font-weight: 600;
       box-shadow: 0 0 22px rgba(0, 229, 255, 0.65);
-      z-index: 10;
+      z-index: 15;
       display: none;
       max-height: 110px;
       overflow-y: auto;
     }
     .reply-box.show { display: block; }
-    .status-pill {
-      position: absolute;
-      top: 11.5%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 229, 255, 0.18);
-      border: 1px solid #00e5ff;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 12px;
-      border-radius: 20px;
-      z-index: 10;
-      display: none;
-      text-shadow: 0 0 8px #00e5ff;
-    }
-    .status-pill.show { display: block; }
   </style>
 </head>
 <body>
   <div id="ui" class="phone-ui">
 
-    <div id="statusPill" class="status-pill">Listening...</div>
+    <!-- Video-Style Top Floating Pill -->
+    <div id="jarvisPill" class="jarvis-pill">
+      <div class="pill-left">
+        <div class="pill-title"><span class="pill-dot"></span> ZYRO LIVE</div>
+        <div id="pillText" class="pill-text">Listening...</div>
+      </div>
+      <button class="pill-stop" onclick="stopAll()">■</button>
+    </div>
+
     <div id="replyBox" class="reply-box" onclick="this.classList.remove('show')"></div>
     <div class="orb-glow"></div>
 
@@ -184,14 +203,14 @@
 
     <!-- Talk to Zyro Input & Mic -->
     <input id="textInput" class="talk-input" type="text" placeholder="Talk to Zyro..." onkeydown="if(event.key==='Enter') sendTyped()" />
-    <button class="hotspot btn-mic" onclick="startListening()"></button>
+    <button class="hotspot btn-mic" onclick="startListening(false)"></button>
 
-    <!-- Tap to Speak Z-Orb -->
-    <button class="hotspot btn-orb" onclick="startListening()"></button>
+    <!-- Tap to Speak Z-Orb (Hands-Free Always-On Mode) -->
+    <button class="hotspot btn-orb" onclick="startListening(true)"></button>
 
     <!-- Bottom Dock Hotspots -->
     <button class="hotspot nav-home" onclick="location.reload()"></button>
-    <button class="hotspot nav-voice" onclick="startListening()"></button>
+    <button class="hotspot nav-voice" onclick="startListening(true)"></button>
     <button class="hotspot nav-vision" onclick="runCommand('Google search latest tech news')"></button>
     <button class="hotspot nav-memory" onclick="replyBox.classList.toggle('show')"></button>
     <button class="hotspot nav-settings" onclick="openSetup()"></button>
@@ -200,7 +219,8 @@
 
   <script>
     const ui = document.getElementById("ui");
-    const statusPill = document.getElementById("statusPill");
+    const jarvisPill = document.getElementById("jarvisPill");
+    const pillText = document.getElementById("pillText");
     const replyBox = document.getElementById("replyBox");
     const textInput = document.getElementById("textInput");
 
@@ -210,16 +230,33 @@
 
     let apiKey = localStorage.getItem("groq_api_key") || "";
     let contacts = JSON.parse(localStorage.getItem("zyro_contacts") || "{}");
+    let handsFree = false;
+    let isSpeaking = false;
 
-    function showStatus(msg) {
-      if (!msg) { statusPill.classList.remove("show"); return; }
-      statusPill.textContent = msg;
-      statusPill.classList.add("show");
+    async function keepScreenAwake() {
+      try {
+        if ("wakeLock" in navigator) await navigator.wakeLock.request("screen");
+      } catch (e) {}
+    }
+
+    function showPill(msg) {
+      if (!msg) { jarvisPill.classList.remove("show"); return; }
+      pillText.textContent = msg;
+      jarvisPill.classList.add("show");
     }
 
     function showReply(msg) {
       replyBox.textContent = msg;
       replyBox.classList.add("show");
+    }
+
+    function stopAll() {
+      handsFree = false;
+      isSpeaking = false;
+      ui.className = "phone-ui";
+      showPill("");
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      try { if (recognition) recognition.stop(); } catch (e) {}
     }
 
     function openSetup() {
@@ -228,6 +265,7 @@
         const k = prompt("Apni Groq API Key paste karo:", apiKey);
         if (k !== null) {
           apiKey = k.trim();
+          window.activeModel = "";
           localStorage.setItem("groq_api_key", apiKey);
           alert("API Key Saved!");
         }
@@ -264,7 +302,7 @@
     let memory = [
       {
         role: "system",
-        content: "You are Zyro AI, a sharp, loyal futuristic AI assistant like Jarvis. Address the user as Boss. Reply concisely in Hinglish (1-2 short sentences)."
+        content: "You are Zyro AI, a fast futuristic AI assistant like Jarvis. Address the user as Boss. Reply in 1 short Hinglish sentence only."
       }
     ];
 
@@ -276,29 +314,39 @@
       recognition.interimResults = false;
       recognition.onstart = () => {
         ui.className = "phone-ui listening";
-        showStatus("Listening... Speak Now");
+        showPill(handsFree ? "Hands-Free ON... Bolo Boss" : "Listening... Speak Now");
       };
       recognition.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
         ui.className = "phone-ui";
-        showStatus("");
-        runCommand(e.results[0][0].transcript);
+        showPill(spoken);
+        runCommand(spoken);
       };
       recognition.onerror = (e) => {
         ui.className = "phone-ui";
-        showStatus("Mic: " + (e.error || "Allow Mic"));
-        setTimeout(() => showStatus(""), 2500);
+        if (e.error === "not-allowed") {
+          handsFree = false;
+          showPill("Mic Permission Allow Karo");
+        }
       };
       recognition.onend = () => {
-        ui.className = "phone-ui";
+        if (handsFree && !isSpeaking) {
+          setTimeout(() => { try { recognition.start(); } catch (e) {} }, 400);
+        } else if (!isSpeaking) {
+          ui.className = "phone-ui";
+        }
       };
     }
 
-    function startListening() {
+    function startListening(enableHandsFree) {
       if (!recognition) {
         alert("Mic supported nahi hai, Talk to Zyro box mein type karo.");
         return;
       }
+      handsFree = !!enableHandsFree;
+      if (handsFree) keepScreenAwake();
       if (window.speechSynthesis) window.speechSynthesis.cancel();
+      isSpeaking = false;
       try { recognition.start(); } catch (e) { try { recognition.stop(); } catch (err) {} }
     }
 
@@ -306,6 +354,7 @@
       const t = textInput.value.trim();
       if (!t) return;
       textInput.value = "";
+      showPill(t);
       runCommand(t);
     }
 
@@ -320,6 +369,11 @@
       showReply("Boss: " + text);
       const lower = text.toLowerCase();
 
+      if (lower.includes("stop") || lower.includes("band karo")) {
+        stopAll();
+        return;
+      }
+
       if (lower.includes("time") || lower.includes("kitne baje")) {
         const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         replyAndSpeak("Boss, abhi " + now + " baj rahe hain.");
@@ -333,7 +387,7 @@
           const unit = match[2];
           const ms = unit.startsWith("hr") || unit.startsWith("hour") ? val * 3600000 :
                      unit.startsWith("min") ? val * 60000 : val * 1000;
-          replyAndSpeak("Done Boss! " + val + " " + unit + " ka timer set kar diya hai.");
+          replyAndSpeak("Done Boss! " + val + " " + unit + " ka timer set kar diya.");
           setTimeout(() => {
             playBeep();
             replyAndSpeak("Boss, aapka " + val + " " + unit + " ka timer complete ho gaya!");
@@ -354,7 +408,7 @@
           window.location.href = "tel:" + directNum[0];
           return;
         } else {
-          replyAndSpeak("Boss, Settings mein 2 dabakar contact number save kar lo pehle.");
+          replyAndSpeak("Boss, Settings mein 2 dabakar contact number save kar lo.");
           return;
         }
       }
@@ -375,7 +429,7 @@
 
       if (lower.includes("youtube")) {
         const q = lower
-          .replace(/\b(youtube|kholo|open|karo|aur|pe|par|ka|ki|ke|video|videos|search|play|chalao|on|me|mein)\b/g, " ")
+          .replace(/\b(youtube|kholo|open|karo|aur|pe|par|ka|ki|ke|video|videos|search|play|chalao|on|me|mein|hey|zyro)\b/g, " ")
           .replace(/\s+/g, " ")
           .trim();
         replyAndSpeak(q ? "YouTube par " + q + " search kar rahi hoon, Boss." : "YouTube open kar rahi hoon, Boss.");
@@ -385,7 +439,7 @@
 
       if (lower.startsWith("search ") || lower.includes("google")) {
         const q = lower
-          .replace(/\b(search|google|karo|pe|par|open|kholo)\b/g, " ")
+          .replace(/\b(search|google|karo|pe|par|open|kholo|hey|zyro)\b/g, " ")
           .replace(/\s+/g, " ")
           .trim();
         if (q) {
@@ -396,9 +450,9 @@
       }
 
       if (!apiKey) { openSetup(); return; }
-      showStatus("Thinking...");
+      showPill("Thinking...");
       memory.push({ role: "user", content: text });
-      if (memory.length > 9) memory = [memory[0], ...memory.slice(-8)];
+      if (memory.length > 7) memory = [memory[0], ...memory.slice(-6)];
 
       try {
         if (!window.activeModel) {
@@ -406,29 +460,34 @@
             headers: { "Authorization": "Bearer " + apiKey }
           });
           const mData = await mRes.json();
-          const list = (mData.data || []).map(m => m.id).filter(id =>
-            (id.includes("llama") || id.includes("qwen") || id.includes("gemma") || id.includes("deepseek") || id.includes("gpt") || id.includes("mixtral")) && !id.includes("guard") && !id.includes("vision")
+          const all = (mData.data || []).map(m => m.id).filter(id =>
+            !id.includes("whisper") && !id.includes("orpheus") && !id.includes("guard") && !id.includes("vision") && !id.includes("deepseek")
           );
-          window.activeModel = list[0] || (mData.data || []).map(m => m.id).find(id => !id.includes("orpheus") && !id.includes("whisper") && !id.includes("guard"));
+          window.activeModel =
+            all.find(id => id.includes("instant")) ||
+            all.find(id => id.includes("8b") || id.includes("9b") || id.includes("fast")) ||
+            all.find(id => id.includes("llama") || id.includes("gemma") || id.includes("qwen")) ||
+            all[0];
         }
 
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
-          body: JSON.stringify({ model: window.activeModel, messages: memory })
+          body: JSON.stringify({ model: window.activeModel, messages: memory, max_tokens: 80 })
         });
         const data = await res.json();
         const reply = data.choices?.[0]?.message?.content || ("Error: " + (data.error?.message || "Key invalid"));
         memory.push({ role: "assistant", content: reply });
         replyAndSpeak(reply);
       } catch (err) {
-        showStatus("");
+        showPill("");
         showReply("Zyro AI: Internet ya Groq API key check karo, Boss.");
       }
     }
 
     function replyAndSpeak(text) {
       showReply("Zyro AI: " + text);
+      showPill(text);
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
 
@@ -444,16 +503,21 @@
 
       if (bestVoice) u.voice = bestVoice;
       u.lang = bestVoice ? bestVoice.lang : "en-IN";
-      u.rate = 1.02;
-      u.pitch = 1.12;
+      u.rate = 1.05;
+      u.pitch = 1.1;
 
       u.onstart = () => {
+        isSpeaking = true;
         ui.className = "phone-ui speaking";
-        showStatus("Zyro Speaking...");
       };
       u.onend = u.onerror = () => {
+        isSpeaking = false;
         ui.className = "phone-ui";
-        showStatus("");
+        if (handsFree && recognition) {
+          setTimeout(() => { try { recognition.start(); } catch (e) {} }, 350);
+        } else {
+          setTimeout(() => { if (!isSpeaking) showPill(""); }, 2500);
+        }
       };
       window.speechSynthesis.speak(u);
     }
