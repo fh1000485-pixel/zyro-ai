@@ -27,7 +27,6 @@
       overflow: hidden;
     }
 
-    /* Video-Style Top Floating Jarvis Pill */
     .jarvis-pill {
       position: absolute;
       top: 12px;
@@ -77,7 +76,6 @@
       box-shadow: 0 0 10px rgba(255, 42, 95, 0.8);
     }
 
-    /* Invisible Interactive Hotspots */
     .hotspot {
       position: absolute;
       background: transparent;
@@ -177,7 +175,6 @@
 <body>
   <div id="ui" class="phone-ui">
 
-    <!-- Video-Style Top Floating Pill -->
     <div id="jarvisPill" class="jarvis-pill">
       <div class="pill-left">
         <div class="pill-title"><span class="pill-dot"></span> ZYRO LIVE</div>
@@ -189,26 +186,21 @@
     <div id="replyBox" class="reply-box" onclick="this.classList.remove('show')"></div>
     <div class="orb-glow"></div>
 
-    <!-- Top Header Hotspots -->
     <button class="hotspot btn-menu" onclick="openSetup()"></button>
     <button class="hotspot btn-bell" onclick="showReply('Zyro AI: All systems online, Boss!')"></button>
     <button class="hotspot btn-settings" onclick="openSetup()"></button>
 
-    <!-- Quick Access Hotspots -->
     <button class="hotspot btn-viewall" onclick="runCommand('YouTube kholo')"></button>
     <button class="hotspot btn-soundscape" onclick="runCommand('YouTube par trending music search karo')"></button>
     <button class="hotspot btn-memory" onclick="runCommand('WhatsApp kholo')"></button>
     <button class="hotspot btn-workspace" onclick="runCommand('YouTube kholo')"></button>
     <button class="hotspot btn-system" onclick="openSetup()"></button>
 
-    <!-- Talk to Zyro Input & Mic -->
     <input id="textInput" class="talk-input" type="text" placeholder="Talk to Zyro..." onkeydown="if(event.key==='Enter') sendTyped()" />
     <button class="hotspot btn-mic" onclick="startListening(false)"></button>
 
-    <!-- Tap to Speak Z-Orb (Hands-Free Always-On Mode) -->
     <button class="hotspot btn-orb" onclick="startListening(true)"></button>
 
-    <!-- Bottom Dock Hotspots -->
     <button class="hotspot nav-home" onclick="location.reload()"></button>
     <button class="hotspot nav-voice" onclick="startListening(true)"></button>
     <button class="hotspot nav-vision" onclick="runCommand('Google search latest tech news')"></button>
@@ -232,6 +224,37 @@
     let contacts = JSON.parse(localStorage.getItem("zyro_contacts") || "{}");
     let handsFree = false;
     let isSpeaking = false;
+
+    const APPS = [
+      { keys: ["instagram", "insta"], name: "Instagram", pkg: "com.instagram.android" },
+      { keys: ["telegram", "tg"], name: "Telegram", pkg: "org.telegram.messenger" },
+      { keys: ["facebook", "fb"], name: "Facebook", pkg: "com.facebook.katana" },
+      { keys: ["snapchat", "snap"], name: "Snapchat", pkg: "com.snapchat.android" },
+      { keys: ["spotify"], name: "Spotify", pkg: "com.spotify.music" },
+      { keys: ["maps", "map", "location"], name: "Google Maps", pkg: "com.google.android.apps.maps" },
+      { keys: ["play store", "playstore"], name: "Play Store", pkg: "com.android.vending" },
+      { keys: ["gmail", "mail", "email"], name: "Gmail", pkg: "com.google.android.gm" },
+      { keys: ["chrome", "browser"], name: "Chrome", pkg: "com.android.chrome" },
+      { keys: ["calculator", "calc"], name: "Calculator", pkg: "com.google.android.calculator" },
+      { keys: ["paytm"], name: "Paytm", pkg: "net.one97.paytm" },
+      { keys: ["phonepe", "phone pe"], name: "PhonePe", pkg: "com.phonepe.app" },
+      { keys: ["gpay", "google pay"], name: "Google Pay", pkg: "com.google.android.apps.nbu.paisa.user" },
+      { keys: ["amazon"], name: "Amazon", pkg: "in.amazon.mShop.android.shopping" },
+      { keys: ["flipkart"], name: "Flipkart", pkg: "com.flipkart.android" },
+      { keys: ["swiggy"], name: "Swiggy", pkg: "in.swiggy.android" },
+      { keys: ["zomato"], name: "Zomato", pkg: "com.application.zomato" },
+      { keys: ["8 ball pool", "eight ball pool", "8bp"], name: "8 Ball Pool", pkg: "com.miniclip.eightballpool" },
+      { keys: ["carrom pool", "carrom"], name: "Carrom Pool", pkg: "com.miniclip.carrom" },
+      { keys: ["free fire", "freefire"], name: "Free Fire", pkg: "com.dts.freefiremax" },
+      { keys: ["bgmi", "pubg"], name: "BGMI", pkg: "com.pubg.imobile" },
+      { keys: ["capcut", "cap cut"], name: "CapCut", pkg: "com.lemon.lvoverseas" }
+    ];
+
+    function launchPackage(pkg) {
+      window.location.href =
+        "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" +
+        pkg + ";end";
+    }
 
     async function keepScreenAwake() {
       try {
@@ -396,37 +419,54 @@
         }
       }
 
-      if (lower.includes("call")) {
-        const found = findContact(lower);
-        const directNum = lower.match(/\d{10,}/);
-        if (found) {
-          replyAndSpeak(found.name + " ko call laga rahi hoon, Boss.");
-          window.location.href = "tel:" + found.num;
-          return;
-        } else if (directNum) {
-          replyAndSpeak(directNum[0] + " par call laga rahi hoon, Boss.");
-          window.location.href = "tel:" + directNum[0];
-          return;
-        } else {
-          replyAndSpeak("Boss, Settings mein 2 dabakar contact number save kar lo.");
-          return;
-        }
-      }
-
+      // WhatsApp (Fixed: opens app directly without chat link error)
       if (lower.includes("whatsapp")) {
         const found = findContact(lower);
         if (found) {
           const clean = found.num.replace(/[^0-9]/g, "");
           const full = clean.length === 10 ? "91" + clean : clean;
           replyAndSpeak(found.name + " ka WhatsApp open kar rahi hoon, Boss.");
-          window.open("https://wa.me/" + full, "_blank");
+          window.location.href = "https://wa.me/" + full;
         } else {
           replyAndSpeak("WhatsApp open kar rahi hoon, Boss.");
-          window.open("https://wa.me/", "_blank");
+          launchPackage("com.whatsapp");
         }
         return;
       }
 
+      // Phone / Dialer / Call (Fixed)
+      if (lower.includes("call") || lower.includes("dialer") || (lower.includes("phone") && !lower.includes("phonepe") && !lower.includes("phone pe"))) {
+        const found = findContact(lower);
+        const directNum = lower.match(/\d{10,}/);
+        if (found) {
+          replyAndSpeak(found.name + " ko call laga rahi hoon, Boss.");
+          window.location.href = "tel:" + found.num;
+        } else if (directNum) {
+          replyAndSpeak(directNum[0] + " par call laga rahi hoon, Boss.");
+          window.location.href = "tel:" + directNum[0];
+        } else {
+          replyAndSpeak("Phone dialer open kar rahi hoon, Boss.");
+          window.location.href = "tel:";
+        }
+        return;
+      }
+
+      // SMS / Messages
+      if (lower.includes("message") || lower.includes("sms")) {
+        const found = findContact(lower);
+        replyAndSpeak("Messages open kar rahi hoon, Boss.");
+        window.location.href = found ? "sms:" + found.num : "sms:";
+        return;
+      }
+
+      // Camera
+      if (lower.includes("camera")) {
+        replyAndSpeak("Camera open kar rahi hoon, Boss.");
+        window.location.href = "intent://#Intent;action=android.media.action.IMAGE_CAPTURE;end";
+        return;
+      }
+
+      // YouTube Open + Search
       if (lower.includes("youtube")) {
         const q = lower
           .replace(/\b(youtube|kholo|open|karo|aur|pe|par|ka|ki|ke|video|videos|search|play|chalao|on|me|mein|hey|zyro)\b/g, " ")
@@ -437,6 +477,16 @@
         return;
       }
 
+      // All Installed Android Apps
+      for (const app of APPS) {
+        if (app.keys.some(k => lower.includes(k))) {
+          replyAndSpeak(app.name + " open kar rahi hoon, Boss.");
+          launchPackage(app.pkg);
+          return;
+        }
+      }
+
+      // Google Search
       if (lower.startsWith("search ") || lower.includes("google")) {
         const q = lower
           .replace(/\b(search|google|karo|pe|par|open|kholo|hey|zyro)\b/g, " ")
@@ -449,6 +499,7 @@
         }
       }
 
+      // Groq Fast AI Chat
       if (!apiKey) { openSetup(); return; }
       showPill("Thinking...");
       memory.push({ role: "user", content: text });
