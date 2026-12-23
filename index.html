@@ -8,17 +8,13 @@
   <style>
     :root {
       --cyan: #00e5ff;
-      --cyan-soft: rgba(0, 229, 255, 0.55);
       --blue: #0077ff;
-      --bg: #010612;
-      --panel: rgba(4, 16, 38, 0.82);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(0, 125, 255, 0.34) 0%, rgba(2, 14, 38, 0.92) 45%, #01040c 100%);
+      background: radial-gradient(circle at 50% 24%, rgba(0, 125, 255, 0.34) 0%, rgba(2, 14, 38, 0.92) 45%, #01040c 100%);
       color: #f0f9ff;
       font-family: 'Rajdhani', sans-serif;
       min-height: 100dvh;
@@ -203,13 +199,8 @@
     .reply-bar.show { display: block; }
 
     .quick-panel { padding: 9px 10px 10px; margin-bottom: 8px; }
-    .qp-head {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
-    }
-    .qp-title {
-      font-weight: 700; font-size: 0.95rem; color: #fff;
-      display: flex; align-items: center; gap: 6px; letter-spacing: 0.3px;
-    }
+    .qp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .qp-title { font-weight: 700; font-size: 0.95rem; color: #fff; display: flex; align-items: center; gap: 6px; }
     .view-all {
       font-size: 0.72rem; color: #e0f2fe; border: 1px solid rgba(0, 229, 255, 0.6);
       padding: 2px 10px; border-radius: 14px; background: rgba(0, 119, 255, 0.22);
@@ -232,10 +223,7 @@
     .stat-box { padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
     .stat-info { min-width: 0; }
     .stat-info small { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: #cbd5e1; font-weight: 600; }
-    .green-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
-      box-shadow: 0 0 8px #4ade80; display: inline-block;
-    }
+    .green-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; display: inline-block; }
     .stat-info strong { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; color: #fff; line-height: 1.15; display: block; }
     .stat-info .sub { font-size: 0.68rem; color: #bae6fd; display: block; }
     .stat-info .feels { font-size: 0.62rem; color: #94a3b8; display: block; margin-top: 1px; }
@@ -264,10 +252,7 @@
     }
     .talk-bar input::placeholder { color: #94a3b8; }
     .mini-waves { display: flex; align-items: center; gap: 2.5px; height: 24px; margin-right: 4px; }
-    .mini-waves i {
-      display: block; width: 2.5px; background: var(--cyan); border-radius: 3px;
-      box-shadow: 0 0 7px var(--cyan); transition: height 0.15s;
-    }
+    .mini-waves i { display: block; width: 2.5px; background: var(--cyan); border-radius: 3px; box-shadow: 0 0 7px var(--cyan); transition: height 0.15s; }
     .mini-waves i:nth-child(1), .mini-waves i:nth-child(9) { height: 5px; opacity: 0.5; }
     .mini-waves i:nth-child(2), .mini-waves i:nth-child(8) { height: 9px; opacity: 0.7; }
     .mini-waves i:nth-child(3), .mini-waves i:nth-child(7) { height: 14px; opacity: 0.85; }
@@ -370,7 +355,7 @@
         <div id="greetText" class="script-greet">Good Evening,<br>Boss! <span class="bolt">⚡</span></div>
         <div id="statusText" class="sub-status">System Online &amp;<br>Ready to Assist</div>
       </div>
-      <img id="avatarImg" class="hero-avatar" src="avatar.png" alt="Zyro AI" />
+      <img id="avatarImg" class="hero-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><radialGradient id='g' cx='50%25' cy='50%25' r='50%25'><stop offset='0%25' stop-color='%2300e5ff' stop-opacity='0.35'/><stop offset='100%25' stop-color='%23020b1c' stop-opacity='0'/></radialGradient></defs><circle cx='100' cy='100' r='95' fill='url(%23g)'/><text x='100' y='125' text-anchor='middle' font-family='sans-serif' font-size='78' font-weight='bold' font-style='italic' fill='%2300e5ff'>Z</text></svg>" alt="" />
       <div class="hero-right">
         <h3>Zyro AI</h3>
         <p>Dream Big...<br>Play More ♡</p>
@@ -493,7 +478,9 @@
     const textInput = document.getElementById("textInput");
     const avatarImg = document.getElementById("avatarImg");
 
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
 
     const hr = new Date().getHours();
     document.getElementById("greetText").innerHTML =
@@ -510,7 +497,7 @@
       const choice = prompt(
         "1 = Groq API Key\n" +
         "2 = Avatar Catbox Link\n" +
-        "3 = Save Contacts (Call/WhatsApp ke liye)"
+        "3 = Save Contacts (Call/WhatsApp)"
       );
       if (choice === "1") {
         const k = prompt("Apni Groq API Key paste karo:", apiKey);
@@ -528,7 +515,7 @@
         }
       } else if (choice === "3") {
         const existing = Object.entries(contacts).map(([k, v]) => k + "=" + v).join(", ");
-        const c = prompt("Contacts aise likho (comma lagakar):\nmummy=9876543210, papa=9123456789", existing);
+        const c = prompt("Contacts aise likho:\nmummy=9876543210, papa=9123456789", existing);
         if (c !== null) {
           const updated = {};
           c.split(",").forEach(pair => {
@@ -580,9 +567,9 @@
         stopUI();
         runCommand(e.results[0][0].transcript);
       };
-      recognition.onerror = () => {
+      recognition.onerror = (e) => {
         stopUI();
-        statusText.innerHTML = "Mic Error<br>Try Typing";
+        statusText.innerHTML = "Mic: " + (e.error || "Blocked") + "<br>Allow Mic";
       };
       recognition.onend = () => stopUI();
     }
@@ -594,11 +581,15 @@
 
     function startListening() {
       if (!recognition) {
-        alert("Mic supported nahi hai, neeche type karo.");
+        alert("Is browser mein mic support nahi hai, neeche type karo.");
         return;
       }
-      window.speechSynthesis.cancel();
-      try { recognition.start(); } catch (e) {}
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      try {
+        recognition.start();
+      } catch (e) {
+        try { recognition.stop(); } catch (err) {}
+      }
     }
 
     function sendTyped() {
@@ -620,14 +611,12 @@
       replyBar.textContent = "Boss: " + text;
       const lower = text.toLowerCase();
 
-      // 1. Time
       if (lower.includes("time") || lower.includes("kitne baje")) {
         const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         replyAndSpeak("Boss, abhi " + now + " baj rahe hain.");
         return;
       }
 
-      // 2. Timer / Alarm
       if (lower.includes("timer") || lower.includes("alarm")) {
         const match = lower.match(/(\d+)\s*(sec|second|min|minute|hr|hour)/);
         if (match) {
@@ -644,7 +633,6 @@
         }
       }
 
-      // 3. Call Command
       if (lower.includes("call")) {
         const found = findContact(lower);
         const directNum = lower.match(/\d{10,}/);
@@ -662,7 +650,6 @@
         }
       }
 
-      // 4. WhatsApp Command
       if (lower.includes("whatsapp")) {
         const found = findContact(lower);
         if (found) {
@@ -677,7 +664,6 @@
         return;
       }
 
-      // 5. Clean YouTube Open + Search
       if (lower.includes("youtube")) {
         const q = lower
           .replace(/\b(youtube|kholo|open|karo|aur|pe|par|ka|ki|ke|video|videos|search|play|chalao|on|me|mein)\b/g, " ")
@@ -688,7 +674,6 @@
         return;
       }
 
-      // 6. Google Search
       if (lower.startsWith("search ") || lower.includes("google")) {
         const q = lower
           .replace(/\b(search|google|karo|pe|par|open|kholo)\b/g, " ")
@@ -701,7 +686,6 @@
         }
       }
 
-      // 7. Groq AI Chat
       if (!apiKey) { openSetup(); return; }
       statusText.innerHTML = "Thinking...<br>Processing";
       memory.push({ role: "user", content: text });
@@ -737,6 +721,7 @@
     function replyAndSpeak(text) {
       replyBar.classList.add("show");
       replyBar.textContent = "Zyro AI: " + text;
+      if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
 
       const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "");
