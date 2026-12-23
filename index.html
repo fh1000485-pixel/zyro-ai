@@ -523,11 +523,11 @@
             headers: { "Authorization": "Bearer " + apiKey }
           });
           const mData = await mRes.json();
-          const list = (mData.data || []).map(m => m.id).filter(id =>
-            !id.includes("whisper") && !id.includes("guard") && !id.includes("tts") && !id.includes("playai")
-          );
-          window.activeModel = list[0] || "llama-3.3-70b-versatile";
-        }
+                 const list = (mData.data || []).map(m => m.id).filter(id =>
+         (id.includes("llama") || id.includes("qwen") || id.includes("gemma") || id.includes("deepseek") || id.includes("gpt") || id.includes("mixtral")) && !id.includes("guard") && !id.includes("vision")
+       );
+       window.activeModel = list[0] || (mData.data || []).map(m => m.id).find(id => !id.includes("orpheus") && !id.includes("whisper") && !id.includes("guard"));
+
 
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
