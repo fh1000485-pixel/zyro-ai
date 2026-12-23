@@ -4,501 +4,226 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Zyro AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,600;0,800;1,800&family=Caveat:wght@700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --cyan: #00e5ff;
-      --blue: #0077ff;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background: radial-gradient(circle at 50% 24%, rgba(0, 125, 255, 0.34) 0%, rgba(2, 14, 38, 0.92) 45%, #01040c 100%);
-      color: #f0f9ff;
-      font-family: 'Rajdhani', sans-serif;
-      min-height: 100dvh;
+      background: #01040c;
       display: flex;
       justify-content: center;
-      overflow-x: hidden;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 8px 11px 0;
-      position: relative;
-      background-image:
-        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
-      background-size: 26px 26px;
-    }
-
-    .svg-glow {
-      stroke: var(--cyan);
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.85));
-    }
-
-    header {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 6px 8px 10px;
-      background: linear-gradient(180deg, rgba(2, 14, 36, 0.95), rgba(2, 12, 30, 0.55));
-      border: 1.5px solid rgba(0, 229, 255, 0.45);
-      border-top: none;
-      border-radius: 0 0 18px 18px;
-      box-shadow: 0 4px 22px -6px rgba(0, 229, 255, 0.65);
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    /* 100% Exact Same Look from bg.png */
+    .phone-ui {
       position: relative;
+      width: 100vw;
+      max-width: 430px;
+      height: 100dvh;
+      background: #01040c url('bg.png') center center / 100% 100% no-repeat;
+      overflow: hidden;
+    }
+
+    /* Invisible Interactive Hotspots aligned to the exact UI */
+    .hotspot {
+      position: absolute;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .hotspot:active {
+      background: rgba(0, 229, 255, 0.16);
+      border-radius: 12px;
+    }
+
+    /* Top Bar Buttons */
+    .btn-menu     { top: 4.5%; left: 16%; width: 11%; height: 6%; }
+    .btn-bell     { top: 4.5%; right: 15%; width: 11%; height: 6%; }
+    .btn-settings { top: 4.5%; right: 4%; width: 11%; height: 6%; }
+
+    /* Quick Access Panel */
+    .btn-viewall    { top: 46.5%; right: 6%; width: 20%; height: 3.5%; }
+    .btn-soundscape { top: 51%; left: 6%;  width: 21%; height: 8.5%; }
+    .btn-memory     { top: 51%; left: 29%; width: 20%; height: 8.5%; }
+    .btn-workspace  { top: 51%; left: 51%; width: 20%; height: 8.5%; }
+    .btn-system     { top: 51%; left: 73%; width: 21%; height: 8.5%; }
+
+    /* Talk to Zyro Live Input (Blends seamlessly over the bar) */
+    .talk-input {
+      position: absolute;
+      top: 75.5%;
+      left: 15%;
+      width: 66%;
+      height: 4.6%;
+      background: rgba(2, 14, 34, 0.85);
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0 10px;
+      border-radius: 16px;
       z-index: 6;
     }
-    .h-left, .h-right { display: flex; align-items: center; gap: 10px; }
-    .z-badge {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 2px solid var(--cyan);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Orbitron', sans-serif; font-weight: 800; font-style: italic;
-      font-size: 1.2rem; color: #fff;
-      text-shadow: 0 0 10px var(--cyan);
-      box-shadow: 0 0 16px rgba(0, 229, 255, 0.7), inset 0 0 12px rgba(0, 119, 255, 0.7);
-      background: radial-gradient(circle, #08306b, #020b1c);
-    }
-    .icon-btn {
-      background: none; border: none; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; padding: 3px;
-    }
-    .notif-dot {
-      position: absolute; top: 2px; right: 2px; width: 7px; height: 7px;
-      background: #ff2a5f; border-radius: 50%; box-shadow: 0 0 8px #ff2a5f;
-    }
-    .brand { text-align: center; line-height: 1; display: flex; flex-direction: column; align-items: center; }
-    .brand h1 {
-      font-family: 'Orbitron', sans-serif; font-style: italic; font-weight: 800;
-      font-size: 1.48rem; letter-spacing: 1px; margin-top: 1px;
-      background: linear-gradient(180deg, #ffffff 15%, #38bdf8 95%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.8));
-    }
-    .brand span {
-      font-size: 0.68rem; color: #bae6fd; letter-spacing: 1.2px; margin-top: 2px;
-    }
+    .talk-input::placeholder { color: #cbd5e1; }
 
-    .hero {
-      position: relative;
-      height: 235px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: hidden;
-      margin: -4px -11px -14px;
-    }
-    .hero-halo {
-      position: absolute;
-      width: 215px; height: 215px;
+    /* Mic Button inside Talk bar */
+    .btn-mic {
+      top: 74.8%;
+      right: 4.5%;
+      width: 13.5%;
+      height: 6%;
       border-radius: 50%;
-      top: 14px;
-      border: 3px solid rgba(0, 229, 255, 0.75);
-      box-shadow: 0 0 50px rgba(0, 170, 255, 0.9), inset 0 0 38px rgba(0, 229, 255, 0.55);
-      animation: haloPulse 3.5s ease-in-out infinite;
-    }
-    .hero.speaking .hero-halo {
-      border-color: #38bdf8;
-      box-shadow: 0 0 68px #00e5ff, inset 0 0 45px #00e5ff;
-      animation: speakHalo 0.4s ease-in-out infinite;
-    }
-    .hero.listening .hero-halo {
-      border-color: #ff2a5f;
-      box-shadow: 0 0 60px #ff2a5f, inset 0 0 40px #ff2a5f;
-      animation: speakHalo 0.7s ease-in-out infinite;
-    }
-    .hero-avatar {
-      position: relative;
-      z-index: 2;
-      width: 235px;
-      height: 235px;
-      object-fit: cover;
-      object-position: top center;
-      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, black 58%, transparent 100%);
-      mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, black 58%, transparent 100%);
-      transition: transform 0.25s ease;
-    }
-    .hero.speaking .hero-avatar { animation: avatarTalk 0.45s ease-in-out infinite; }
-
-    .hero-left {
-      position: absolute; left: 12px; top: 24px; z-index: 3; max-width: 44%;
-    }
-    .script-greet {
-      font-family: 'Caveat', cursive;
-      font-size: 1.62rem; line-height: 1.02; color: #fff;
-      transform: rotate(-7deg);
-      text-shadow: 0 0 14px rgba(0, 229, 255, 0.9), 0 2px 6px #000;
-    }
-    .bolt {
-      display: inline-block; color: #facc15;
-      filter: drop-shadow(0 0 8px #facc15); font-style: normal;
-    }
-    .sub-status {
-      font-size: 0.72rem; color: #e0f2fe; margin-top: 9px; font-weight: 600;
-      transform: rotate(-5deg); line-height: 1.22;
-      text-shadow: 0 1px 6px #000;
     }
 
-    .hero-right {
-      position: absolute; right: 8px; top: 38px; z-index: 3;
-      background: rgba(3, 18, 44, 0.8);
-      border: 1.5px solid var(--cyan);
-      padding: 8px 11px;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
-      transform: skewY(-5deg);
+    /* Bottom Center Z-Orb (Tap to Speak) */
+    .btn-orb {
+      top: 81.5%;
+      left: 25%;
+      width: 50%;
+      height: 9.5%;
+      border-radius: 24px;
     }
-    .hero-right h3 {
-      font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--cyan);
-      border-bottom: 1px solid rgba(0, 229, 255, 0.45); padding-bottom: 3px; margin-bottom: 4px;
-      text-shadow: 0 0 8px var(--cyan);
-    }
-    .hero-right p { font-size: 0.68rem; color: #e2e8f0; line-height: 1.25; }
 
-    @keyframes haloPulse { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.04); opacity: 1; } }
-    @keyframes speakHalo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-    @keyframes avatarTalk { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.025) translateY(-2px); } }
+    /* Bottom Navigation Dock */
+    .nav-home     { bottom: 1%; left: 3%;  width: 18%; height: 7.5%; }
+    .nav-voice    { bottom: 1%; left: 22%; width: 18%; height: 7.5%; }
+    .nav-vision   { bottom: 1%; left: 41%; width: 18%; height: 7.5%; }
+    .nav-memory   { bottom: 1%; left: 60%; width: 18%; height: 7.5%; }
+    .nav-settings { bottom: 1%; left: 79%; width: 18%; height: 7.5%; }
 
-    .hud-box {
-      background: linear-gradient(180deg, rgba(6, 24, 56, 0.86), rgba(2, 10, 26, 0.92));
-      border: 1.5px solid rgba(0, 229, 255, 0.65);
-      border-radius: 14px;
-      box-shadow: 0 0 20px rgba(0, 180, 255, 0.32), inset 0 0 16px rgba(0, 229, 255, 0.14);
-      position: relative;
+    /* Live Listening / Speaking Glow Ring over Z-Orb */
+    .orb-glow {
+      position: absolute;
+      top: 82.2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      pointer-events: none;
       z-index: 4;
+      opacity: 0;
+      transition: opacity 0.2s;
     }
+    .phone-ui.listening .orb-glow {
+      opacity: 1;
+      box-shadow: 0 0 30px 10px rgba(255, 42, 95, 0.85);
+      animation: pulse 0.6s infinite alternate;
+    }
+    .phone-ui.speaking .orb-glow {
+      opacity: 1;
+      box-shadow: 0 0 32px 12px rgba(0, 229, 255, 0.9);
+      animation: pulse 0.4s infinite alternate;
+    }
+    @keyframes pulse { from { transform: translateX(-50%) scale(0.92); } to { transform: translateX(-50%) scale(1.15); } }
 
-    .reply-bar {
-      background: rgba(2, 20, 48, 0.94);
-      border: 1px solid var(--cyan);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      color: #7dd3fc;
-      margin-bottom: 7px;
-      max-height: 52px;
-      overflow-y: auto;
+    /* Live AI Reply Popup */
+    .reply-box {
+      position: absolute;
+      top: 37%;
+      left: 5%;
+      width: 90%;
+      background: rgba(2, 14, 38, 0.92);
+      border: 1.5px solid #00e5ff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      color: #e0f2fe;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.65);
+      z-index: 10;
       display: none;
-      position: relative;
-      z-index: 5;
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+      max-height: 110px;
+      overflow-y: auto;
     }
-    .reply-bar.show { display: block; }
-
-    .quick-panel { padding: 9px 10px 10px; margin-bottom: 8px; }
-    .qp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .qp-title { font-weight: 700; font-size: 0.95rem; color: #fff; display: flex; align-items: center; gap: 6px; }
-    .view-all {
-      font-size: 0.72rem; color: #e0f2fe; border: 1px solid rgba(0, 229, 255, 0.6);
-      padding: 2px 10px; border-radius: 14px; background: rgba(0, 119, 255, 0.22);
-      cursor: pointer; font-family: 'Rajdhani', sans-serif; font-weight: 600;
+    .reply-box.show { display: block; }
+    .status-pill {
+      position: absolute;
+      top: 11.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 229, 255, 0.18);
+      border: 1px solid #00e5ff;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 20px;
+      z-index: 10;
+      display: none;
+      text-shadow: 0 0 8px #00e5ff;
     }
-    .qp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .qp-card {
-      background: linear-gradient(180deg, rgba(8, 34, 78, 0.85), rgba(3, 14, 34, 0.95));
-      border: 1px solid rgba(0, 229, 255, 0.55);
-      border-radius: 11px;
-      padding: 9px 3px 7px;
-      display: flex; flex-direction: column; align-items: center; gap: 5px;
-      cursor: pointer;
-      box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.18);
-    }
-    .qp-card:active { transform: scale(0.95); background: rgba(0, 229, 255, 0.22); }
-    .qp-card span { font-size: 0.72rem; font-weight: 600; color: #e0f2fe; }
-
-    .dual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .stat-box { padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
-    .stat-info { min-width: 0; }
-    .stat-info small { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: #cbd5e1; font-weight: 600; }
-    .green-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; display: inline-block; }
-    .stat-info strong { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; color: #fff; line-height: 1.15; display: block; }
-    .stat-info .sub { font-size: 0.68rem; color: #bae6fd; display: block; }
-    .stat-info .feels { font-size: 0.62rem; color: #94a3b8; display: block; margin-top: 1px; }
-    .ecg { width: 52px; height: 34px; flex-shrink: 0; }
-    .ecg path {
-      fill: none; stroke: var(--cyan); stroke-width: 2.3;
-      filter: drop-shadow(0 0 6px var(--cyan));
-      stroke-dasharray: 120; stroke-dashoffset: 120;
-      animation: ecgMove 2.2s linear infinite;
-    }
-    @keyframes ecgMove { to { stroke-dashoffset: 0; } }
-    .green-txt { color: #4ade80 !important; font-weight: 700; }
-
-    .talk-bar {
-      display: flex; align-items: center; gap: 7px;
-      background: linear-gradient(90deg, rgba(4, 18, 44, 0.94), rgba(2, 12, 30, 0.96));
-      border: 1.5px solid var(--cyan);
-      border-radius: 30px;
-      padding: 4px 5px 4px 12px;
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.45), inset 0 0 12px rgba(0, 229, 255, 0.15);
-      margin-bottom: 5px;
-    }
-    .talk-bar input {
-      flex: 1; min-width: 0; background: transparent; border: none; outline: none;
-      color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 0.92rem; font-weight: 600;
-    }
-    .talk-bar input::placeholder { color: #94a3b8; }
-    .mini-waves { display: flex; align-items: center; gap: 2.5px; height: 24px; margin-right: 4px; }
-    .mini-waves i { display: block; width: 2.5px; background: var(--cyan); border-radius: 3px; box-shadow: 0 0 7px var(--cyan); transition: height 0.15s; }
-    .mini-waves i:nth-child(1), .mini-waves i:nth-child(9) { height: 5px; opacity: 0.5; }
-    .mini-waves i:nth-child(2), .mini-waves i:nth-child(8) { height: 9px; opacity: 0.7; }
-    .mini-waves i:nth-child(3), .mini-waves i:nth-child(7) { height: 14px; opacity: 0.85; }
-    .mini-waves i:nth-child(4), .mini-waves i:nth-child(6) { height: 18px; }
-    .mini-waves i:nth-child(5) { height: 22px; }
-    .mini-waves.active i { animation: waveB 0.42s ease-in-out infinite alternate; opacity: 1; }
-    .mini-waves.active i:nth-child(2) { animation-delay: 0.08s; }
-    .mini-waves.active i:nth-child(3) { animation-delay: 0.16s; }
-    .mini-waves.active i:nth-child(4) { animation-delay: 0.04s; }
-    .mini-waves.active i:nth-child(5) { animation-delay: 0.22s; }
-    .mini-waves.active i:nth-child(6) { animation-delay: 0.12s; }
-    .mini-waves.active i:nth-child(7) { animation-delay: 0.26s; }
-    @keyframes waveB { 0% { height: 4px; } 100% { height: 22px; } }
-
-    .mic-circle {
-      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-      border: 1.5px solid var(--cyan);
-      background: radial-gradient(circle, #0077ff, #02122b);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 0 14px var(--cyan);
-    }
-
-    .orb-section {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 2px 0 6px; cursor: pointer; position: relative;
-    }
-    .orb-rings {
-      position: relative; width: 175px; height: 54px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .orb-rings::before, .orb-rings::after {
-      content: ""; position: absolute; border-radius: 50%;
-      border: 1.5px solid rgba(0, 229, 255, 0.55);
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
-    }
-    .orb-rings::before { width: 170px; height: 36px; }
-    .orb-rings::after { width: 112px; height: 24px; border-color: var(--cyan); }
-    .z-orb {
-      width: 50px; height: 50px; border-radius: 50%; z-index: 2;
-      border: 2px solid var(--cyan);
-      background: radial-gradient(circle, #0099ff 0%, #021330 75%);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Orbitron', sans-serif; font-weight: 800; font-style: italic; font-size: 1.38rem;
-      color: #fff; text-shadow: 0 0 12px var(--cyan);
-      box-shadow: 0 0 26px var(--cyan), inset 0 0 12px rgba(0, 229, 255, 0.6);
-    }
-    .tap-label {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 0.72rem; letter-spacing: 2px; color: #e0f2fe; font-weight: 700; margin-top: 2px;
-      text-shadow: 0 0 8px var(--cyan);
-    }
-
-    nav {
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      background: linear-gradient(180deg, rgba(4, 18, 44, 0.96), rgba(2, 8, 22, 0.98));
-      border-top: 1.5px solid var(--cyan);
-      border-radius: 18px 18px 0 0;
-      padding: 8px 4px 10px;
-      margin: 0 -11px;
-      box-shadow: 0 -4px 22px rgba(0, 229, 255, 0.38);
-    }
-    .nav-item {
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: #94a3b8; font-size: 0.68rem; font-weight: 600; cursor: pointer;
-    }
-    .nav-item.active { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+    .status-pill.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div id="ui" class="phone-ui">
 
-    <header>
-      <div class="h-left">
-        <div class="z-badge">Z</div>
-        <button class="icon-btn" onclick="openSetup()">
-          <svg width="22" height="22" viewBox="0 0 24 24" class="svg-glow"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-      <div class="brand">
-        <svg width="20" height="14" viewBox="0 0 24 18" style="fill:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));">
-          <path d="M2 15L4 5l5 4 3-7 3 7 5-4 2 10H2z"/>
-        </svg>
-        <h1>Zyro AI</h1>
-        <span>Neural Intelligence Core</span>
-      </div>
-      <div class="h-right">
-        <button class="icon-btn" onclick="alert('All systems online, Boss!')">
-          <svg width="21" height="21" viewBox="0 0 24 24" class="svg-glow"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="notif-dot"></span>
-        </button>
-        <button class="icon-btn" onclick="openSetup()">
-          <svg width="21" height="21" viewBox="0 0 24 24" class="svg-glow"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
-    </header>
+    <div id="statusPill" class="status-pill">Listening...</div>
+    <div id="replyBox" class="reply-box" onclick="this.classList.remove('show')"></div>
+    <div class="orb-glow"></div>
 
-    <section id="hero" class="hero">
-      <div class="hero-halo"></div>
-      <div class="hero-left">
-        <div id="greetText" class="script-greet">Good Evening,<br>Boss! <span class="bolt">⚡</span></div>
-        <div id="statusText" class="sub-status">System Online &amp;<br>Ready to Assist</div>
-      </div>
-      <img id="avatarImg" class="hero-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><radialGradient id='g' cx='50%25' cy='50%25' r='50%25'><stop offset='0%25' stop-color='%2300e5ff' stop-opacity='0.35'/><stop offset='100%25' stop-color='%23020b1c' stop-opacity='0'/></radialGradient></defs><circle cx='100' cy='100' r='95' fill='url(%23g)'/><text x='100' y='125' text-anchor='middle' font-family='sans-serif' font-size='78' font-weight='bold' font-style='italic' fill='%2300e5ff'>Z</text></svg>" alt="" />
-      <div class="hero-right">
-        <h3>Zyro AI</h3>
-        <p>Dream Big...<br>Play More ♡</p>
-      </div>
-    </section>
+    <!-- Top Header Hotspots -->
+    <button class="hotspot btn-menu" onclick="openSetup()"></button>
+    <button class="hotspot btn-bell" onclick="showReply('Zyro AI: All systems online, Boss!')"></button>
+    <button class="hotspot btn-settings" onclick="openSetup()"></button>
 
-    <div id="replyBar" class="reply-bar"></div>
+    <!-- Quick Access Hotspots -->
+    <button class="hotspot btn-viewall" onclick="runCommand('YouTube kholo')"></button>
+    <button class="hotspot btn-soundscape" onclick="runCommand('YouTube par trending music search karo')"></button>
+    <button class="hotspot btn-memory" onclick="runCommand('WhatsApp kholo')"></button>
+    <button class="hotspot btn-workspace" onclick="runCommand('YouTube kholo')"></button>
+    <button class="hotspot btn-system" onclick="openSetup()"></button>
 
-    <section class="hud-box quick-panel">
-      <div class="qp-head">
-        <div class="qp-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" style="fill:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-          Quick Access Panel
-        </div>
-        <button class="view-all" onclick="runCommand('YouTube kholo')">View All →</button>
-      </div>
-      <div class="qp-grid">
-        <div class="qp-card" onclick="runCommand('YouTube par trending music search karo')">
-          <svg width="24" height="24" viewBox="0 0 24 24" class="svg-glow"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
-          <span>Soundscape</span>
-        </div>
-        <div class="qp-card" onclick="runCommand('WhatsApp kholo')">
-          <svg width="24" height="24" viewBox="0 0 24 24" class="svg-glow"><path d="M9.5 2a3.5 3.5 0 0 0-3.2 2.1A3.5 3.5 0 0 0 4 7.5c0 1 .4 1.9 1.1 2.5A3.5 3.5 0 0 0 4 12.5a3.5 3.5 0 0 0 2.3 3.3A3.5 3.5 0 0 0 9.5 19H12V2H9.5z"/><path d="M14.5 2a3.5 3.5 0 0 1 3.2 2.1A3.5 3.5 0 0 1 20 7.5c0 1-.4 1.9-1.1 2.5A3.5 3.5 0 0 1 20 12.5a3.5 3.5 0 0 1-2.3 3.3A3.5 3.5 0 0 1 14.5 19H12V2h2.5z"/></svg>
-          <span>Memory</span>
-        </div>
-        <div class="qp-card" onclick="runCommand('YouTube kholo')">
-          <svg width="24" height="24" viewBox="0 0 24 24" class="svg-glow"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
-          <span>Workspace</span>
-        </div>
-        <div class="qp-card" onclick="openSetup()">
-          <svg width="24" height="24" viewBox="0 0 24 24" class="svg-glow"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>System</span>
-        </div>
-      </div>
-    </section>
+    <!-- Talk to Zyro Input & Mic -->
+    <input id="textInput" class="talk-input" type="text" placeholder="Talk to Zyro..." onkeydown="if(event.key==='Enter') sendTyped()" />
+    <button class="hotspot btn-mic" onclick="startListening()"></button>
 
-    <section class="dual-row">
-      <div class="hud-box stat-box">
-        <svg width="38" height="38" viewBox="0 0 36 36" style="flex-shrink:0;filter:drop-shadow(0 0 10px var(--cyan));">
-          <path d="M24 23.5A10.5 10.5 0 0 1 12.5 9a10.5 10.5 0 1 0 14.5 13.5c-.9.6-1.9 1-3 1z" fill="url(#moonGrad)" stroke="#7dd3fc" stroke-width="1"/>
-          <circle cx="24" cy="9" r="1.2" fill="#e0f2fe"/><circle cx="28" cy="13" r="0.9" fill="#7dd3fc"/>
-          <defs><linearGradient id="moonGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#0099ff"/></linearGradient></defs>
-        </svg>
-        <div class="stat-info">
-          <small>Weather</small>
-          <strong>24°C</strong>
-          <span class="sub">Clear Night</span>
-          <span class="feels">Feels like 24°C</span>
-        </div>
-      </div>
-      <div class="hud-box stat-box">
-        <svg class="ecg" viewBox="0 0 60 32">
-          <path d="M0 16 L12 16 L17 6 L23 28 L29 4 L35 24 L40 16 L60 16" />
-        </svg>
-        <div class="stat-info">
-          <small>System Status <span class="green-dot"></span></small>
-          <strong>98%</strong>
-          <span class="sub green-txt">CPU: Optimal</span>
-        </div>
-      </div>
-    </section>
+    <!-- Tap to Speak Z-Orb -->
+    <button class="hotspot btn-orb" onclick="startListening()"></button>
 
-    <div class="talk-bar">
-      <svg width="20" height="20" viewBox="0 0 24 24" class="svg-glow" style="flex-shrink:0;">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-      </svg>
-      <input id="textInput" type="text" placeholder="Talk to Zyro..." onkeydown="if(event.key==='Enter') sendTyped()" />
-      <div id="miniWaves" class="mini-waves">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-      <button class="mic-circle" onclick="startListening()">
-        <svg width="19" height="19" viewBox="0 0 24 24" class="svg-glow">
-          <rect x="9" y="2" width="6" height="12" rx="3"/>
-          <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>
-        </svg>
-      </button>
-    </div>
-
-    <div class="orb-section" onclick="startListening()">
-      <div class="orb-rings">
-        <div class="z-orb">Z</div>
-      </div>
-      <div class="tap-label">
-        <svg width="18" height="12" viewBox="0 0 24 14" class="svg-glow"><path d="M2 7v0M7 4v6M12 2v10M17 4v6M22 7v0"/></svg>
-        TAP TO SPEAK
-        <svg width="18" height="12" viewBox="0 0 24 14" class="svg-glow"><path d="M2 7v0M7 4v6M12 2v10M17 4v6M22 7v0"/></svg>
-      </div>
-    </div>
-
-    <nav>
-      <div class="nav-item active" onclick="location.reload()">
-        <svg width="21" height="21" viewBox="0 0 24 24" class="svg-glow"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-        Home
-      </div>
-      <div class="nav-item" onclick="startListening()">
-        <svg width="21" height="21" viewBox="0 0 24 24" class="svg-glow"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg>
-        Voice
-      </div>
-      <div class="nav-item" onclick="runCommand('Google search latest tech news')">
-        <svg width="21" height="21" viewBox="0 0 24 24" class="svg-glow"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        Vision
-      </div>
-      <div class="nav-item" onclick="toggleReply()">
-        <svg width="21" height="21" viewBox="0 0 24 24" class="svg-glow"><path d="M9.5 2a3.5 3.5 0 0 0-3.2 2.1A3.5 3.5 0 0 0 4 7.5c0 1 .4 1.9 1.1 2.5A3.5 3.5 0 0 0 4 12.5a3.5 3.5 0 0 0 2.3 3.3A3.5 3.5 0 0 0 9.5 19H12V2H9.5z"/><path d="M14.5 2a3.5 3.5 0 0 1 3.2 2.1A3.5 3.5 0 0 1 20 7.5c0 1-.4 1.9-1.1 2.5A3.5 3.5 0 0 1 20 12.5a3.5 3.5 0 0 1-2.3 3.3A3.5 3.5 0 0 1 14.5 19H12V2h2.5z"/></svg>
-        Memory
-      </div>
-      <div class="nav-item" onclick="openSetup()">
-        <svg width="21" height="21" viewBox="0 0 24 24" class="svg-glow"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Settings
-      </div>
-    </nav>
+    <!-- Bottom Dock Hotspots -->
+    <button class="hotspot nav-home" onclick="location.reload()"></button>
+    <button class="hotspot nav-voice" onclick="startListening()"></button>
+    <button class="hotspot nav-vision" onclick="runCommand('Google search latest tech news')"></button>
+    <button class="hotspot nav-memory" onclick="replyBox.classList.toggle('show')"></button>
+    <button class="hotspot nav-settings" onclick="openSetup()"></button>
 
   </div>
 
   <script>
-    const hero = document.getElementById("hero");
-    const statusText = document.getElementById("statusText");
-    const replyBar = document.getElementById("replyBar");
-    const miniWaves = document.getElementById("miniWaves");
+    const ui = document.getElementById("ui");
+    const statusPill = document.getElementById("statusPill");
+    const replyBox = document.getElementById("replyBox");
     const textInput = document.getElementById("textInput");
-    const avatarImg = document.getElementById("avatarImg");
 
     if (window.speechSynthesis) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    const hr = new Date().getHours();
-    document.getElementById("greetText").innerHTML =
-      hr < 12 ? 'Good Morning,<br>Boss! <span class="bolt">⚡</span>' :
-      hr < 17 ? 'Good Afternoon,<br>Boss! <span class="bolt">⚡</span>' :
-                'Good Evening,<br>Boss! <span class="bolt">⚡</span>';
-
     let apiKey = localStorage.getItem("groq_api_key") || "";
-    let savedAvatar = localStorage.getItem("zyro_avatar_url") || "";
     let contacts = JSON.parse(localStorage.getItem("zyro_contacts") || "{}");
-    if (savedAvatar) avatarImg.src = savedAvatar;
+
+    function showStatus(msg) {
+      if (!msg) { statusPill.classList.remove("show"); return; }
+      statusPill.textContent = msg;
+      statusPill.classList.add("show");
+    }
+
+    function showReply(msg) {
+      replyBox.textContent = msg;
+      replyBox.classList.add("show");
+    }
 
     function openSetup() {
-      const choice = prompt(
-        "1 = Groq API Key\n" +
-        "2 = Avatar Catbox Link\n" +
-        "3 = Save Contacts (Call/WhatsApp)"
-      );
+      const choice = prompt("1 = Groq API Key\n2 = Save Contacts (Call/WhatsApp)");
       if (choice === "1") {
         const k = prompt("Apni Groq API Key paste karo:", apiKey);
         if (k !== null) {
@@ -507,13 +232,6 @@
           alert("API Key Saved!");
         }
       } else if (choice === "2") {
-        const u = prompt("Apna Catbox Avatar Link paste karo:", savedAvatar);
-        if (u && u.trim()) {
-          savedAvatar = u.trim();
-          localStorage.setItem("zyro_avatar_url", savedAvatar);
-          avatarImg.src = savedAvatar;
-        }
-      } else if (choice === "3") {
         const existing = Object.entries(contacts).map(([k, v]) => k + "=" + v).join(", ");
         const c = prompt("Contacts aise likho:\nmummy=9876543210, papa=9123456789", existing);
         if (c !== null) {
@@ -528,8 +246,6 @@
         }
       }
     }
-
-    function toggleReply() { replyBar.classList.toggle("show"); }
 
     function playBeep() {
       try {
@@ -559,37 +275,31 @@
       recognition.lang = "en-IN";
       recognition.interimResults = false;
       recognition.onstart = () => {
-        hero.className = "hero listening";
-        miniWaves.classList.add("active");
-        statusText.innerHTML = "Listening...<br>Speak Now";
+        ui.className = "phone-ui listening";
+        showStatus("Listening... Speak Now");
       };
       recognition.onresult = (e) => {
-        stopUI();
+        ui.className = "phone-ui";
+        showStatus("");
         runCommand(e.results[0][0].transcript);
       };
       recognition.onerror = (e) => {
-        stopUI();
-        statusText.innerHTML = "Mic: " + (e.error || "Blocked") + "<br>Allow Mic";
+        ui.className = "phone-ui";
+        showStatus("Mic: " + (e.error || "Allow Mic"));
+        setTimeout(() => showStatus(""), 2500);
       };
-      recognition.onend = () => stopUI();
-    }
-
-    function stopUI() {
-      hero.className = "hero";
-      miniWaves.classList.remove("active");
+      recognition.onend = () => {
+        ui.className = "phone-ui";
+      };
     }
 
     function startListening() {
       if (!recognition) {
-        alert("Is browser mein mic support nahi hai, neeche type karo.");
+        alert("Mic supported nahi hai, Talk to Zyro box mein type karo.");
         return;
       }
       if (window.speechSynthesis) window.speechSynthesis.cancel();
-      try {
-        recognition.start();
-      } catch (e) {
-        try { recognition.stop(); } catch (err) {}
-      }
+      try { recognition.start(); } catch (e) { try { recognition.stop(); } catch (err) {} }
     }
 
     function sendTyped() {
@@ -607,8 +317,7 @@
     }
 
     async function runCommand(text) {
-      replyBar.classList.add("show");
-      replyBar.textContent = "Boss: " + text;
+      showReply("Boss: " + text);
       const lower = text.toLowerCase();
 
       if (lower.includes("time") || lower.includes("kitne baje")) {
@@ -645,7 +354,7 @@
           window.location.href = "tel:" + directNum[0];
           return;
         } else {
-          replyAndSpeak("Boss, Settings mein 3 dabakar contact number save kar lo pehle.");
+          replyAndSpeak("Boss, Settings mein 2 dabakar contact number save kar lo pehle.");
           return;
         }
       }
@@ -687,7 +396,7 @@
       }
 
       if (!apiKey) { openSetup(); return; }
-      statusText.innerHTML = "Thinking...<br>Processing";
+      showStatus("Thinking...");
       memory.push({ role: "user", content: text });
       if (memory.length > 9) memory = [memory[0], ...memory.slice(-8)];
 
@@ -713,14 +422,13 @@
         memory.push({ role: "assistant", content: reply });
         replyAndSpeak(reply);
       } catch (err) {
-        statusText.innerHTML = "Offline<br>Check Key";
-        replyBar.textContent = "Zyro AI: Internet ya Groq API key check karo, Boss.";
+        showStatus("");
+        showReply("Zyro AI: Internet ya Groq API key check karo, Boss.");
       }
     }
 
     function replyAndSpeak(text) {
-      replyBar.classList.add("show");
-      replyBar.textContent = "Zyro AI: " + text;
+      showReply("Zyro AI: " + text);
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
 
@@ -740,14 +448,12 @@
       u.pitch = 1.12;
 
       u.onstart = () => {
-        hero.className = "hero speaking";
-        miniWaves.classList.add("active");
-        statusText.innerHTML = "Speaking...<br>Zyro Active";
+        ui.className = "phone-ui speaking";
+        showStatus("Zyro Speaking...");
       };
       u.onend = u.onerror = () => {
-        hero.className = "hero";
-        miniWaves.classList.remove("active");
-        statusText.innerHTML = "System Online &amp;<br>Ready to Assist";
+        ui.className = "phone-ui";
+        showStatus("");
       };
       window.speechSynthesis.speak(u);
     }
